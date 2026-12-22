@@ -6,7 +6,7 @@ XPCB 展示从自然语言需求到 PCB 的电子设计全流程。输入功能�
 
 这块 100 × 80 mm 的双层控制板集成了指纹模块接口、OLED 显示屏、按键和掉电存储。工程通过了全部 126 项 DRC 检查。
 
-**[▶ 在线播放 · 58 秒 · 720P](https://xpcb.chenxin.eu.cc/)**　|　[下载 MP4](https://github.com/xinchnn/XPCB/raw/refs/heads/main/XPCB.mp4)
+**[▶ 在线播放 · 58 秒 · 720P](https://xpcb.chenxin.eu.cc/)**
 
 [![观看 STM32 指纹密码锁设计演示](poster.jpg)](https://xpcb.chenxin.eu.cc/)
 

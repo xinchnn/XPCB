@@ -1,83 +1,9 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080d16">
-<title>XPCB ｜ 从需求到 PCB · STM32 指纹密码锁</title>
-<meta name="description" content="用 58 秒看一块 STM32 指纹密码锁控制板从文字需求到原理图、PCB 布局布线、DRC 检查和 3D 预览的全过程。">
-<meta property="og:image" content="poster.jpg">
-<style>
-*{box-sizing:border-box}body{margin:0;color:#f6f8ff;background:radial-gradient(ellipse at 72% 22%,#112649,transparent 61%),#080d16;min-height:100vh;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
-main{width:min(92%,1120px,145vh);margin:auto;padding-bottom:28px}header,.bar,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
-header{padding:20px 0 17px;border-bottom:1px solid #ffffff21}strong{display:flex;align-items:center;gap:10px;font:800 24px Arial;letter-spacing:-.8px}
-a{color:#cddaf1;text-decoration:none}a:hover,button:hover{color:white}header a,footer{font-size:14px}
-.bar{margin:clamp(18px,3.5vh,38px) 0 20px}h1{font-size:clamp(26px,3.3vw,44px);margin:0;font-weight:650;letter-spacing:-.04em;line-height:1.3}
-p{margin:8px 0 0;color:#b3c1d7;font-size:clamp(14px,1.25vw,17px)}small,time{font:14px monospace;color:#85baff;white-space:nowrap}
-section{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:14px;background:black;box-shadow:0 0 0 1px #ffffff26,0 20px 58px #0005}
-video{display:block;width:100%;height:100%;position:absolute;inset:0}
-button{font:inherit;color:#cddaf1;cursor:pointer;background:none;border:none;padding:0}
-#play{position:absolute;inset:0;width:100%;display:grid;place-items:center;background:#0001}
-#play[hidden]{display:none}#play svg{border-radius:100%;background:#2469f4;box-shadow:0 0 0 6px #ffffff33,0 3px 25px #0006;width:clamp(48px,6vw,74px);transition:transform .2s}#play:hover svg{transform:scale(1.08)}
-nav{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:18px 0 20px}nav button{font-size:15px;text-align:left}time{margin-right:9px;font-size:13px}nav button[aria-current]{color:#fff;text-decoration:underline;text-decoration-color:#5597ff;text-underline-offset:7px}
-footer{border-top:1px solid #ffffff21;padding-top:16px;color:#96a7c1;font-size:13px}footer a{white-space:nowrap}
-@media(max-width:760px){.bar{align-items:flex-start;flex-direction:column;gap:7px}nav{display:grid;grid-template-columns:1fr 1fr;gap:16px 4px}nav button{font-size:14px}section{border-radius:8px}footer{align-items:flex-start;flex-direction:column}header{padding:15px 0}main{width:92%}}
-@media(min-width:761px) and (max-height:940px){main{width:min(92%,1120px,max(770px,calc((100vh - 228px)*1.7778)))}header{padding:12px 0}.bar{margin:14px 0 16px}h1{font-size:32px}p{font-size:15px}nav{margin:14px 0}}
-#status{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:10px 20px;color:white;background:#091730ed;border-radius:10px;font-size:14px;white-space:nowrap}
-#status:empty{display:none}
-</style>
-</head>
-<body>
-<main>
-<header>
-<strong><svg width="31" height="31" viewBox="0 0 32 32" fill="none" stroke="#73acff" stroke-width="3"><path d="M7 7l18 18M7 25l6-6M19 13l6-6"/><g fill="#080d16"><circle cx="6" cy="6" r="3.5"/><circle cx="26" cy="26" r="3.5"/><circle cx="6" cy="26" r="3.5"/><circle cx="26" cy="6" r="3.5"/></g></svg>XPCB</strong>
-<a href="https://github.com/xinchnn/XPCB">GitHub ↗</a>
-</header>
-<div class="bar"><div><h1>从一句需求到一块 PCB</h1><p>以 STM32 指纹密码锁为例，看 XPCB 如何拆解需求、生成原理图，再在嘉立创 EDA 中完成布局布线与检查。</p></div><small>00:58 · 720P</small></div>
-<section aria-label="XPCB 视频演示"><video id="demo" controls playsinline preload="metadata" poster="poster.jpg" src="XPCB.mp4" aria-label="STM32 指纹密码锁设计演示"><a href="XPCB.mp4">观看视频</a></video>
-<button id="play" hidden aria-label="播放演示"><svg viewBox="0 0 68 68"><path fill="white" d="M27 19L50 34L27 49Z"/></svg></button><span id="status" role="status"></span></section>
-<nav aria-label="跳转到视频章节">
-<button data-sec="0"><time>00:00</time>输入需求</button>
-<button data-sec="15"><time>00:15</time>预览工程</button>
-<button data-sec="20.5"><time>00:20</time>原理图绘制</button>
-<button data-sec="36"><time>00:36</time>PCB 布局布线</button>
-<button data-sec="48"><time>00:48</time>DRC 检查</button>
-<button data-sec="52"><time>00:52</time>3D 预览</button>
-</nav>
-<footer><span>布局布线按工程数据回放，3D 装配示意中部分器件按封装补绘。</span><a href="XPCB.mp4" download>下载 MP4 ↓</a></footer>
-</main>
-<script>
-const v=document.querySelector('video'),play=document.querySelector('#play'),chapters=[...document.querySelectorAll('nav button')];
-play.hidden=false;
-play.onclick=()=>v.play().catch(()=>play.hidden=true);
-v.onplay=()=>play.hidden=true;
-v.onended=()=>play.hidden=false;
-const notice=document.querySelector('#status');
-let localVideo,request=0;
-async function jump(seconds){
- const id=++request;
- try{
-  if(seconds>0 && (!v.seekable.length || v.seekable.end(0)<seconds)){
-   v.pause();play.hidden=true;
-   notice.textContent='正在加载视频，稍后跳转…';
-   localVideo ||= fetch('XPCB.mp4').then(r=>{if(!r.ok)throw Error();return r.blob()}).then(blob=>URL.createObjectURL(blob));
-   const url=await localVideo;
-   if(id!==request)return;
-   if(v.src!==url)v.src=url;
-  }
-  notice.textContent='';
-  v.currentTime=seconds;
-  await v.play();
- }catch(e){
-  if(id!==request)return;
-  localVideo=null;
-  notice.textContent='请点击播放或下载 MP4 观看';
-  play.hidden=false;
- }
-}
-v.addEventListener('playing',()=>notice.textContent='');
-chapters.forEach(b=>b.onclick=()=>jump(+b.dataset.sec));
-v.ontimeupdate=()=>chapters.forEach((b,i)=>{if(v.currentTime>=+b.dataset.sec&&(!chapters[i+1]||v.currentTime<+chapters[i+1].dataset.sec))b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
-</script>
-</body>
+<title>XPCB · STM32 指纹密码锁</title>
+<meta http-equiv="refresh" content="0;url=https://xpcb.chenxin.eu.cc/">
+<link rel="canonical" href="https://xpcb.chenxin.eu.cc/">
+<a href="https://xpcb.chenxin.eu.cc/">观看 XPCB 全流程电子设计演示</a>
 </html>
